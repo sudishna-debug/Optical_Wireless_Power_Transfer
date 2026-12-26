@@ -1,0 +1,25 @@
+Working Algorithm
+
+1. System Initialization: Initialize the four LDR sensor inputs (A0–A3), attach the servo motor to digital pin D10 and set its initial position.
+
+2. Light Detection: Read the analog values from all four LDR sensors to detect the light intensity at each corner of the PV cell.
+
+3. Data Processing: Calculate the average readings of the left and right LDR pairs to determine the relative light intensity on both sides.
+
+4. Intensity Comparison: Compare the two average values and calculate their difference to identify the side receiving stronger light.
+
+5. Direction Decision: If the difference exceeds the predefined threshold, determine the direction in which the PV panel needs to move. Otherwise, maintain its current position.
+
+6. Servo Adjustment: Rotate the servo motor by a small angular step towards the stronger light direction, within the configured angle limits.
+
+7. Continuous Monitoring: Repeat the sensing, comparison and adjustment process until the left and right readings are sufficiently balanced. Continue monitoring for further changes in light direction.
+
+
+Working Flow
+
+System Initialization → Light Detection → Data Processing → Intensity Comparison → Direction Decision → Servo Adjustment → Continuous Monitoring
+
+
+Expected Outcome
+
+The system automatically adjusts the PV cell's horizontal orientation towards the stronger incoming light using four LDR sensors and a single servo motor.
