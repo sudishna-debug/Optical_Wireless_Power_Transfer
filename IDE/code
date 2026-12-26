@@ -1,0 +1,142 @@
+#include <Servo.h>
+
+// LDR connections
+const int LDR_TL = A0;  // Top Left
+const int LDR_BL = A1;  // Bottom Left
+const int LDR_TR = A2;  // Top Right
+const int LDR_BR = A3;  // Bottom Right
+
+// Servo connection
+const int SERVO_PIN = 10;
+
+Servo trackingServo;
+
+// Servo settings
+int servoAngle = 90;
+const int MIN_ANGLE = 10;
+const int MAX_ANGLE = 170;
+const int STEP_SIZE = 1;
+
+// Difference required before servo moves
+const int DEADBAND = 35;
+
+// Read and average sensor values to reduce noise
+int readLDR(int pin) {
+  long total = 0;
+
+  for (int i = 0; i < 5; i++) {
+    total += analogRead(pin);
+    delay(2);
+  }
+
+  return total / 5;
+}
+
+void setup() {
+  Serial.begin(9600);
+
+  trackingServo.attach(SERVO_PIN);
+  trackingServo.write(servoAngle);
+
+  delay(500);
+
+  Serial.println("================================");
+  Serial.println(" OWPT AUTOMATIC LIGHT ALIGNMENT ");
+  Serial.println("================================");
+  Serial.println("System Initialised");
+}
+
+void loop() {
+
+  // STEP 1: Read all four LDRs
+
+  int topLeft = readLDR(LDR_TL);
+  int bottomLeft = readLDR(LDR_BL);
+  int topRight = readLDR(LDR_TR);
+  int bottomRight = readLDR(LDR_BR);
+
+  // STEP 2: Calculate average light readings
+
+  int leftAverage = (topLeft + bottomLeft) / 2;
+  int rightAverage = (topRight + bottomRight) / 2;
+
+  int topAverage = (topLeft + topRight) / 2;
+  int bottomAverage = (bottomLeft + bottomRight) / 2;
+
+  // STEP 3: Compare left and right sides
+
+  int difference = leftAverage - rightAverage;
+
+  // STEP 4: Decide servo movement
+
+  if (difference > DEADBAND) {
+
+    // Left side receives more light
+    servoAngle -= STEP_SIZE;
+
+    Serial.println("Light is stronger on LEFT side");
+
+  }
+
+  else if (difference < -DEADBAND) {
+
+    // Right side receives more light
+    servoAngle += STEP_SIZE;
+
+    Serial.println("Light is stronger on RIGHT side");
+
+  }
+
+  else {
+
+    // Both sides receive approximately equal light
+    Serial.println("PV alignment is BALANCED");
+
+  }
+
+  // STEP 5: Restrict servo movement
+
+  servoAngle = constrain(servoAngle, MIN_ANGLE, MAX_ANGLE);
+
+  trackingServo.write(servoAngle);
+
+  // STEP 6: Display all sensor readings
+
+  Serial.println("--------------------------------");
+
+  Serial.print("Top Left LDR: ");
+  Serial.println(topLeft);
+
+  Serial.print("Bottom Left LDR: ");
+  Serial.println(bottomLeft);
+
+  Serial.print("Top Right LDR: ");
+  Serial.println(topRight);
+
+  Serial.print("Bottom Right LDR: ");
+  Serial.println(bottomRight);
+
+  Serial.println("--------------------------------");
+
+  Serial.print("Left Average: ");
+  Serial.println(leftAverage);
+
+  Serial.print("Right Average: ");
+  Serial.println(rightAverage);
+
+  Serial.print("Top Average: ");
+  Serial.println(topAverage);
+
+  Serial.print("Bottom Average: ");
+  Serial.println(bottomAverage);
+
+  Serial.print("Difference: ");
+  Serial.println(difference);
+
+  Serial.print("Servo Angle: ");
+  Serial.println(servoAngle);
+
+  Serial.println("================================");
+
+  delay(150);
+}
