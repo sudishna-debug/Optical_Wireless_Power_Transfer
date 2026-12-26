@@ -1,0 +1,80 @@
+Semiconductor Concepts Used in OWPT
+
+
+1. Introduction
+
+Semiconductor devices play an important role in Optical Wireless Power Transfer (OWPT). The LED, laser diode and photovoltaic cell are based on the interaction between electrons, holes and photons within semiconductor materials.
+These devices enable the conversion of electrical energy into light and the conversion of light back into electrical energy.
+
+
+2. Semiconductor Fundamentals
+
+Semiconductors are materials whose electrical conductivity lies between that of conductors and insulators.
+
+Two important charge carriers in semiconductors are:
+
+- Electrons: Negatively charged carriers.
+- Holes: Vacancies created when electrons leave their positions in the valence band, behaving as positively charged carriers.
+
+Semiconductor energy bands include:
+
+- Valence Band: The energy band containing bound electrons.
+- Conduction Band: The energy band in which electrons can move and contribute to electrical conduction.
+- Band Gap: The energy difference between the valence band and conduction band.
+
+The interaction between these energy bands is important in light-emitting and light-detecting devices.
+
+
+3. Light Emitting Diode (LED)
+
+An LED is a semiconductor device that emits light when it is forward biased.
+
+When an appropriate voltage is applied, electrons from the n-type region and holes from the p-type region move towards the junction. Their recombination releases energy in the form of photons.
+
+This process is called spontaneous emission.
+
+The colour of the emitted light depends mainly on the semiconductor material and its band-gap energy.
+
+In OWPT, the LED acts as an optical transmitter by converting electrical energy into light.
+
+
+4. Laser Diode
+
+A laser diode is another semiconductor light source.
+It works using the principle of stimulated emission. An incoming photon can stimulate an excited electron to transition to a lower energy state, producing another photon with matching energy and optical properties.
+Laser light is generally more directional and concentrated than ordinary LED light.
+In the OWPT experiment, the laser diode was investigated as an alternative optical transmitter.
+
+
+5. Photovoltaic Cell
+
+A photovoltaic cell is a semiconductor device that converts incident light into electrical energy.
+Its operation is based on the photovoltaic effect.
+
+The process involves:
+
+1. Photons strike the semiconductor material.
+2. Photons with sufficient energy generate electron-hole pairs.
+3. The internal electric field of the junction separates the charge carriers.
+4. A potential difference develops across the cell.
+5. When an external load is connected, current flows through the circuit.
+
+The photovoltaic cell therefore acts as the optical energy receiver in the OWPT system.
+
+
+6. Energy Conversion
+
+The project demonstrates two important semiconductor energy-conversion processes:
+
+At the transmitter:
+Electrical energy → Optical energy
+
+At the receiver:
+Optical energy → Electrical energy
+
+These processes form the fundamental basis of the OWPT system.
+
+
+7. Conclusion
+
+The LED, laser diode and photovoltaic cell demonstrate how semiconductor physics enables optical energy transmission and reception. Understanding these principles helps explain the operation and limitations of the OWPT prototype.
