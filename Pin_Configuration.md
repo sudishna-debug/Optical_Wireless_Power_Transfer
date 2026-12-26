@@ -3,25 +3,24 @@ Pin Configuration
 
 1. Controller
 
-Microcontroller: Arduino Uno
+Microcontroller - Arduino Uno
 
 
 2. LDR Sensor Connections
 
 Four LDR sensors are used to detect differences in light intensity around the receiver.
 
-Sensor   Arduino Pin
-LDR 1       A0
-LDR 2       A1
-LDR 3       A2
-LDR 4       A3
+LDR 1 - A0
+LDR 2 - A1
+LDR 3 - A2
+LDR 4 - A3
+
 
 3. Servo Motor
 
-Servo Wire   Connection
-Signal          D9
-VCC          5V supply
-GND          Common GND
+Signal - D9
+VCC - 5V supply
+GND - Common GND
 
 
 4. Receiver
